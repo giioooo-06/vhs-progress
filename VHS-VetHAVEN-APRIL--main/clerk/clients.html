@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients - VHS Clerk</title>
+  <link rel="stylesheet" href="clerk-style.css">
+  <link rel="stylesheet" href="../shared/vhs-ui.css">
+</head>
+<body>
+  <nav class="top-navbar">
+    <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navbar-brand">
+      <img src="../web-page/image/vhs-assets/vhs-logo.png" alt="VHS Logo" class="navbar-logo">
+      <span class="brand-name">VHS Clerk</span>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar">🧑‍💼</div>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name">Desk Clerk</span>
+          <span class="sidebar-user-role">Clerk</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="icon">📊</span><span class="label">Dashboard</span></a>
+        <a href="appointments.html" class="nav-item"><span class="icon">📅</span><span class="label">Appointments</span><span class="badge-count">5</span></a>
+        <a href="clients.html" class="nav-item active"><span class="icon">👥</span><span class="label">Clients</span><span class="badge-count">3</span></a>
+        <a href="clients-pets.html" class="nav-item"><span class="icon">🐾</span><span class="label">Clients & Pets</span></a>
+        <a href="#" class="nav-item nav-item-logout" id="logoutBtn"><span class="icon">🚪</span><span class="label">Logout</span></a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h1>Client Management</h1>
+        <p class="page-subtitle">Register new clients and manage pending registrations</p>
+      </div>
+
+      <!-- Pending Registrations — clerk can forward to admin, not approve/reject -->
+      <section class="priority-section">
+        <h2 class="section-title priority-title">⌛ Pending Registrations</h2>
+        <div class="priority-card">
+          <div class="card-header">
+            <h3>Accounts Awaiting Admin Approval</h3>
+            <span class="count-badge urgent">3 Pending</span>
+          </div>
+          <p style="padding:0 1rem 0.75rem;font-size:0.85rem;color:#6b7280;">
+            These registrations have been submitted and are waiting for admin review. You can forward them or view details.
+          </p>
+          <div class="table-wrapper">
+            <table class="compact-table">
+              <thead>
+                <tr><th>ID</th><th>Full Name</th><th>Email</th><th>Contact Number</th><th>Address</th><th>Date Registered</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="pendingClientsTable">
+                <tr data-id="1">
+                  <td>#REG001</td><td>Carlos Mendoza</td><td>carlos.m@email.com</td><td>0917 234 5678</td><td>123 Main St, Quezon City</td><td>Feb 28, 2026</td>
+                  <td>
+                    <button class="btn-approve" onclick="forwardToAdmin(1)">Forward to Admin</button>
+                    <button class="btn-small" onclick="viewClientDetails(1)">Details</button>
+                  </td>
+                </tr>
+                <tr data-id="2">
+                  <td>#REG002</td><td>Sofia Rodriguez</td><td>sofia.r@email.com</td><td>0917 345 6789</td><td>456 Oak Ave, Manila</td><td>Feb 27, 2026</td>
+                  <td>
+                    <button class="btn-approve" onclick="forwardToAdmin(2)">Forward to Admin</button>
+                    <button class="btn-small" onclick="viewClientDetails(2)">Details</button>
+                  </td>
+                </tr>
+                <tr data-id="3">
+                  <td>#REG003</td><td>Miguel Torres</td><td>miguel.t@email.com</td><td>0917 456 7890</td><td>789 Pine Rd, Makati</td><td>Feb 27, 2026</td>
+                  <td>
+                    <button class="btn-approve" onclick="forwardToAdmin(3)">Forward to Admin</button>
+                    <button class="btn-small" onclick="viewClientDetails(3)">Details</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add New Client -->
+      <section class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Register New Client</h2>
+          <button class="btn-primary" onclick="openAddClientModal()">+ Add New Client</button>
+        </div>
+        <p style="font-size:0.875rem;color:#6b7280;margin-bottom:1rem;">
+          New client accounts added here will be sent to admin for final approval before the client can log in.
+        </p>
+
+        <!-- Client List -->
+        <div class="filter-bar">
+          <input type="search" class="search-input" placeholder="Search by name, email, or contact..." id="searchClients">
+          <select class="form-select" style="width:auto;" id="filterStatus">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="table-wrapper">
+          <table class="compact-table">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Email</th><th>Contact</th><th>Pets</th><th>Total Visits</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="clientsTable">
+              <tr><td>#C001</td><td>Maria Santos</td><td>maria.santos@email.com</td><td>0917 123 4567</td><td>2</td><td>15</td><td><span class="status-badge completed">Active</span></td><td><button class="btn-small" onclick="viewClient(1)">View</button><button class="btn-small" onclick="editClient(1)">Edit</button></td></tr>
+              <tr><td>#C002</td><td>Juan Reyes</td><td>juan.reyes@email.com</td><td>0917 234 5678</td><td>1</td><td>8</td><td><span class="status-badge completed">Active</span></td><td><button class="btn-small" onclick="viewClient(2)">View</button><button class="btn-small" onclick="editClient(2)">Edit</button></td></tr>
+              <tr><td>#C003</td><td>Lisa Chen</td><td>lisa.chen@email.com</td><td>0917 345 6789</td><td>3</td><td>22</td><td><span class="status-badge completed">Active</span></td><td><button class="btn-small" onclick="viewClient(3)">View</button><button class="btn-small" onclick="editClient(3)">Edit</button></td></tr>
+              <tr><td>#C004</td><td>Anna Cruz</td><td>anna.cruz@email.com</td><td>0917 456 7890</td><td>1</td><td>12</td><td><span class="status-badge completed">Active</span></td><td><button class="btn-small" onclick="viewClient(4)">View</button><button class="btn-small" onclick="editClient(4)">Edit</button></td></tr>
+              <tr><td>#C005</td><td>Mark Gonzales</td><td>mark.gonzales@email.com</td><td>0917 567 8901</td><td>2</td><td>18</td><td><span class="status-badge cancelled">Inactive</span></td><td><button class="btn-small" onclick="viewClient(5)">View</button><button class="btn-small" onclick="editClient(5)">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Client Modal -->
+  <div class="modal-overlay" id="addClientModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title">Register New Client</h2>
+        <button class="modal-close" onclick="closeAddClientModal()">&times;</button>
+      </div>
+      <p style="padding:0 0 1rem;font-size:0.85rem;color:#6b7280;">
+        This account will be forwarded to admin for approval before the client can log in.
+      </p>
+      <form id="addClientForm" onsubmit="submitNewClient(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="required">*</span></label>
+          <input type="text" class="form-input" name="clientName" placeholder="Enter full name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="required">*</span></label>
+          <input type="email" class="form-input" name="clientEmail" placeholder="client@email.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Number <span class="required">*</span></label>
+          <input type="tel" class="form-input" name="clientPhone" placeholder="09XXXXXXXXX" pattern="[0-9]{11}" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" class="form-input" name="clientAddress" placeholder="Street, City">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" class="form-input" name="clientDob">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Temporary Password <span class="required">*</span></label>
+          <input type="password" class="form-input" name="clientPassword" placeholder="Min 8 characters" minlength="8" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Submit for Admin Approval</button>
+          <button type="button" class="btn-secondary" onclick="closeAddClientModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../shared/vhs-ui.js"></script>
+  <script src="clerk-script.js"></script>
+</body>
+</html>

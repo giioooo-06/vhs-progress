@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - VHS Admin</title>
+  <link rel="stylesheet" href="admin-style.css">
+  <link rel="stylesheet" href="admin-enhancements.css">
+  <link rel="stylesheet" href="admin-theme.css">
+  <link rel="stylesheet" href="../shared/vhs-ui.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav class="top-navbar">
+    <button class="hamburger-menu" id="hamburgerMenu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navbar-brand">
+      <img src="../web-page/image/vhs-assets/vhs-logo.png" alt="VHS Logo" class="navbar-logo">
+      <span class="brand-name">VHS Admin</span>
+    </div>
+    <div class="navbar-right">
+      <span class="navbar-badge">Admin Panel</span>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <!-- Compact Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar">👤</div>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name">Admin User</span>
+          <span class="sidebar-user-role">Administrator</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item active" title="Dashboard">
+          <span class="icon">📊</span>
+          <span class="label">Dashboard</span>
+        </a>
+        <a href="accounts.html" class="nav-item" title="Account Management">
+          <span class="icon">👥</span>
+          <span class="label">Accounts</span>
+          <span class="badge-count">3</span>
+        </a>
+        <a href="appointments.html" class="nav-item" title="Appointments">
+          <span class="icon">📅</span>
+          <span class="label">Appointments</span>
+          <span class="badge-count">5</span>
+        </a>
+        <a href="clients-pets.html" class="nav-item" title="Pet Management">
+          <span class="icon">🐾</span>
+          <span class="label">Clients & Pets</span>
+        </a>
+        <a href="website.html" class="nav-item" title="Website Content">
+          <span class="icon">🌐</span>
+          <span class="label">Website</span>
+        </a>
+        <a href="#" class="nav-item nav-item-logout" id="logoutBtn">
+          <span class="icon">🚪</span>
+          <span class="label">Logout</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Dashboard Overview</h1>
+        <p class="page-subtitle">Welcome back! Here's what's happening today.</p>
+      </div>
+
+      <!-- PRIORITY SECTION: Pending Items -->
+      <section class="priority-section">
+        <h2 class="section-title priority-title">⚠️ Requires Attention</h2>
+        
+        <!-- Pending Registrations -->
+        <div class="priority-card">
+          <div class="card-header">
+            <h3>Pending Registration Accounts</h3>
+            <span class="count-badge urgent">3 Pending</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Contact</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Full Name">Carlos Mendoza</td>
+                  <td data-label="Email">carlos.m@email.com</td>
+                  <td data-label="Contact">0917 234 5678</td>
+                  <td data-label="Registered">Feb 28, 2026</td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAccount(1)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAccount(1)">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Full Name">Sofia Rodriguez</td>
+                  <td data-label="Email">sofia.r@email.com</td>
+                  <td data-label="Contact">0917 345 6789</td>
+                  <td data-label="Registered">Feb 27, 2026</td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAccount(2)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAccount(2)">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Full Name">Miguel Torres</td>
+                  <td data-label="Email">miguel.t@email.com</td>
+                  <td data-label="Contact">0917 456 7890</td>
+                  <td data-label="Registered">Feb 27, 2026</td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAccount(3)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAccount(3)">Reject</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pending Appointments -->
+        <div class="priority-card">
+          <div class="card-header">
+            <h3>Pending Appointments</h3>
+            <span class="count-badge urgent">5 Pending</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Owner</th>
+                  <th>Pet</th>
+                  <th>Service</th>
+                  <th>Date & Time</th>
+                  <th>Type</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Owner">Ana Garcia</td>
+                  <td data-label="Pet">Luna (Cat)</td>
+                  <td data-label="Service">Vaccination</td>
+                  <td data-label="Date & Time">Mar 1, 2026 - 10:00 AM</td>
+                  <td data-label="Type"><span class="type-badge guest">Guest</span></td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAppointment(1)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAppointment(1)">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Owner">Pedro Santos</td>
+                  <td data-label="Pet">Rocky (Dog)</td>
+                  <td data-label="Service">Checkup</td>
+                  <td data-label="Date & Time">Mar 1, 2026 - 2:00 PM</td>
+                  <td data-label="Type"><span class="type-badge registered">Registered</span></td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAppointment(2)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAppointment(2)">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Owner">Isabella Cruz</td>
+                  <td data-label="Pet">Coco (Bird)</td>
+                  <td data-label="Service">Consultation</td>
+                  <td data-label="Date & Time">Mar 2, 2026 - 9:00 AM</td>
+                  <td data-label="Type"><span class="type-badge guest">Guest</span></td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAppointment(3)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAppointment(3)">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Owner">Ricardo Diaz</td>
+                  <td data-label="Pet">Max (Dog)</td>
+                  <td data-label="Service">Grooming</td>
+                  <td data-label="Date & Time">Mar 2, 2026 - 11:00 AM</td>
+                  <td data-label="Type"><span class="type-badge registered">Registered</span></td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAppointment(4)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAppointment(4)">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Owner">Carmen Lopez</td>
+                  <td data-label="Pet">Bella (Cat)</td>
+                  <td data-label="Service">Blood Test</td>
+                  <td data-label="Date & Time">Mar 3, 2026 - 3:00 PM</td>
+                  <td data-label="Type"><span class="type-badge guest">Guest</span></td>
+                  <td>
+                    <button class="btn-approve" onclick="approveAppointment(5)">Approve</button>
+                    <button class="btn-reject" onclick="rejectAppointment(5)">Reject</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Summary Stats -->
+      <section class="stats-section">
+        <h2 class="section-title">Quick Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon pending">⏳</div>
+            <div class="stat-info">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Pending Registrations</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon pending">📅</div>
+            <div class="stat-info">
+              <div class="stat-value">5</div>
+              <div class="stat-label">Pending Appointments</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon confirmed">✅</div>
+            <div class="stat-info">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Confirmed Appointments</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <div class="stat-value">186</div>
+              <div class="stat-label">Total Clients</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🐾</div>
+            <div class="stat-info">
+              <div class="stat-value">248</div>
+              <div class="stat-label">Total Pets</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💉</div>
+            <div class="stat-info">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Active Services</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Confirmed Appointments -->
+      <section class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">Today's Confirmed Appointments</h2>
+          <a href="appointments.html" class="btn-link">View All →</a>
+        </div>
+        <div class="table-wrapper">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Owner</th>
+                <th>Pet</th>
+                <th>Service</th>
+                <th>Type</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Time">9:00 AM</td>
+                <td data-label="Owner">Maria Santos</td>
+                <td data-label="Pet">Fluffy (Cat)</td>
+                <td data-label="Service">Vaccination</td>
+                <td data-label="Type"><span class="type-badge registered">Registered</span></td>
+                <td data-label="Status"><span class="status-badge completed">Completed</span></td>
+              </tr>
+              <tr>
+                <td data-label="Time">10:00 AM</td>
+                <td data-label="Owner">Juan Reyes</td>
+                <td data-label="Pet">Max (Dog)</td>
+                <td data-label="Service">Consultation</td>
+                <td data-label="Type"><span class="type-badge registered">Registered</span></td>
+                <td data-label="Status"><span class="status-badge in-progress">In Progress</span></td>
+              </tr>
+              <tr>
+                <td data-label="Time">11:00 AM</td>
+                <td data-label="Owner">Lisa Chen</td>
+                <td data-label="Pet">Tweety (Bird)</td>
+                <td data-label="Service">Checkup</td>
+                <td data-label="Type"><span class="type-badge guest">Guest</span></td>
+                <td data-label="Status"><span class="status-badge confirmed">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td data-label="Time">2:00 PM</td>
+                <td data-label="Owner">Anna Cruz</td>
+                <td data-label="Pet">Buddy (Dog)</td>
+                <td data-label="Service">Grooming</td>
+                <td data-label="Type"><span class="type-badge registered">Registered</span></td>
+                <td data-label="Status"><span class="status-badge confirmed">Confirmed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/vhs-ui.js"></script>
+  <script src="admin-script.js"></script>
+</body>
+</html>
